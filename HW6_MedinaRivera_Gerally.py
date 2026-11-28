@@ -15,6 +15,20 @@ import matplotlib.pyplot as plt
 # Functions
 
 def f(r,t, G, M, L):
+    """
+    Function that returns the four first-order equations for a point mass ball bearing orbiting a steel rod in zero
+    gravity.
+
+    Args:
+        r (array-like): List of x, y, vx, and vy at the current state.
+        t (float): Time. Unused, but included for convention.
+        G (float): Gravitational constant.
+        M (float): Mass of the rod.
+        L (float): Length of the rod.
+
+    Returns:
+        An array of dx/dt, dy/dt, dvx/dt, and dvy/dt.
+    """
 
     x, y, vx, vy = r
 
@@ -29,7 +43,23 @@ def f(r,t, G, M, L):
 
     return np.array([d_x, d_y, d_vx, d_vy])
 
-def rk_solver(f, r, t_arr, h, *args):
+def rk4_solver(f, r, t_arr, h, *args):
+    """
+    Function that uses 4th order Runge-Kutta to solve the given first order equation(s).
+
+    Args:
+        f (function): Function for first order equations, expects the form f(r, t, *args).
+        r (array-like): List of x, y, vx, and vy initial conditions.
+        t_arr (np.array): Array of time values at which to record the solution.
+        h (float): Step size.
+        *args: Additional arguments possibly needed in the given function.
+
+    Returns:
+        x_list (list): List of x values at each time in t_arr.
+        y_list (list): List of y values at each time in t_arr.
+    """
+    
+    r = r.copy()
     x_list = []
     y_list = []
 
@@ -58,8 +88,8 @@ if __name__ == '__main__':
     parser.add_argument('--time-limit', type=float, default=10,
                         help="Upper limit of the the length of time the position of the ball bearing will be calculated"
                              " for. Default is 10.")
-    parser.add_argument('--time-amount', type=float, default=1000,
-                        help="Amount of values in the time interval. Default is 1000.")
+    parser.add_argument('--time-steps', type=float, default=1000,
+                        help="Number of time steps. Default is 1000.")
     parser.add_argument('--x-i', type=float, default=1,
                         help="Initial x coordinate condition. Default is 1.")
     parser.add_argument('--y-i', type=float, default=0,
@@ -75,13 +105,13 @@ if __name__ == '__main__':
 
     G, M, L = args.gravity, args.rod_mass, args.rod_length
 
-    a, b, N = 0.0, args.time_limit, args.time_amount
+    a, b, N = 0.0, args.time_limit, args.time_steps
     h = (b - a)/N
     t_arr = np.arange(a, b, h)
 
     r_0 = np.array([args.x_i, args.y_i, args.vx_i, args.vy_i], dtype=float)       # [x, y, vx, vy]
 
-    x_list, y_list = rk_solver(f, r_0, t_arr, h, G, M, L)
+    x_list, y_list = rk4_solver(f, r_0, t_arr, h, G, M, L)
 
     # Plot
     plt.figure(figsize=(6, 6))
