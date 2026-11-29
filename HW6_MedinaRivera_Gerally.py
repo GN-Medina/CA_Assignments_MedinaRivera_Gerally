@@ -58,7 +58,7 @@ def rk4_solver(f, r, t_arr, h, *args):
         x_list (list): List of x values at each time in t_arr.
         y_list (list): List of y values at each time in t_arr.
     """
-    
+
     r = r.copy()
     x_list = []
     y_list = []
@@ -115,12 +115,20 @@ if __name__ == '__main__':
 
     # Plot
     plt.figure(figsize=(6, 6))
-    plt.plot(x_list, y_list)
-    plt.plot(0, 0, "ko")          # rod
+    plt.plot(x_list, y_list, linestyle=(0, (10, 9)), color='black', linewidth=0.9, label="Ball bearing's path")
+    plt.plot(0, 0, color='slategrey', marker='o', markersize=8, linestyle='none', label="Rod")
+    plt.plot(args.x_i, args.y_i, color='cornflowerblue', marker='o', markersize=4, linestyle='none',
+             label="Intial position")
+    plt.plot(x_list[-1], y_list[-1], color='salmon', marker='o', markersize=4, linestyle='none',
+             label="Final position")
+
+    plt.xticks([-1, 0, 1])
+    plt.yticks([-1, 0, 1])
 
     plt.xlabel('x')
     plt.ylabel('y')
-    plt.title('Orbit of a point mass ball bearing around a rod')
+    plt.title('Orbit of a point mass ball bearing around a rod', fontsize=13)
+    plt.legend(fontsize=8)
 
     if args.save_plot:
         plt.savefig(f'SpaceGarbageOrbit.png', dpi=300, bbox_inches='tight')
