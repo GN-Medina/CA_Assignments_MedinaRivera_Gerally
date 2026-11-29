@@ -122,9 +122,6 @@ if __name__ == '__main__':
     plt.plot(x_list[-1], y_list[-1], color='salmon', marker='o', markersize=4, linestyle='none',
              label="Final position")
 
-    plt.xticks([-1, 0, 1])
-    plt.yticks([-1, 0, 1])
-
     plt.xlabel('x')
     plt.ylabel('y')
     plt.title('Orbit of a point mass ball bearing around a rod', fontsize=13)
