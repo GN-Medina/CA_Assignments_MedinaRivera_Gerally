@@ -32,14 +32,14 @@ def f(r,t, G, M, L):
 
     x, y, vx, vy = r
 
-    d_x = vx
-    d_y = vy
+    d_x = vx    # dx/dt
+    d_y = vy    # dy/dt
 
     R = np.sqrt(x**2 + y**2)
     a = -G*M / (R**2 * np.sqrt(R**2 + (1/4)*L**2))
 
-    d_vx = a * x
-    d_vy = a * y
+    d_vx = a * x    # dvx/dt
+    d_vy = a * y    # dvy/dt
 
     return np.array([d_x, d_y, d_vx, d_vy])
 
@@ -78,6 +78,7 @@ def rk4_solver(f, r, t_arr, h, *args):
 # Main Code
 
 if __name__ == '__main__':
+
     parser = argparse.ArgumentParser()
     parser.add_argument('--gravity', type=float, default=1,
                         help="Value of gravity. In this code we are working in units of G = 1, so the default is 1.")
@@ -103,6 +104,7 @@ if __name__ == '__main__':
 
     args = parser.parse_args()
 
+    # Assign values
     G, M, L = args.gravity, args.rod_mass, args.rod_length
 
     a, b, N = 0.0, args.time_limit, args.time_steps
@@ -111,6 +113,7 @@ if __name__ == '__main__':
 
     r_0 = np.array([args.x_i, args.y_i, args.vx_i, args.vy_i], dtype=float)       # [x, y, vx, vy]
 
+    # Solve the ODEs
     x_list, y_list = rk4_solver(f, r_0, t_arr, h, G, M, L)
 
     # Plot
